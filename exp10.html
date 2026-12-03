@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Accessible Student Portal</title>
+<link rel="stylesheet" href="css/exp10.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<h1>Student Portal</h1>
+<nav aria-label="Main navigation">
+<a href="#main">Home</a> <a href="#contact">Contact</a>
+</nav>
+</header>
+<main id="main">
+<h2>Campus Notice Board</h2>
+<figure>
+<img src="campus.jpg" alt="Illustration of the university main building"
+width="360" height="200">
+<figcaption>University main building (illustration)</figcaption>
+</figure>
+<h2 id="contact">Contact Us</h2>
+<form aria-labelledby="contact">
+<label for="n">Full name (required)</label><br>
+<input id="n" name="n" type="text" required aria-required="true" autocomplete="name"><br>
+<label for="e">Email address</label><br>
+<input id="e" name="e" type="email" autocomplete="email"><br>
+<button type="submit">Send</button>
+<p role="status" aria-live="polite" id="status"></p>
+</form>
+</main>
+</body>
+</html>
