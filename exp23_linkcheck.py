@@ -1,21 +1,23 @@
-# linkcheck.py - finds broken local links / images in a website folder
-import os, re, sys
-
-site = sys.argv[1] if len(sys.argv) > 1 else "."
-pattern = re.compile(r'(?:href|src)="([^"#]+)"')
-checked = broken = 0
-
-for name in sorted(os.listdir(site)):
-    if not name.endswith(".html"):
-        continue
-    with open(os.path.join(site, name), encoding="utf-8") as f:
-        html = f.read()
-    for link in pattern.findall(html):
-        if link.startswith(("http", "mailto:", "data:")):
-            continue  # skip external links
-        checked += 1
-        if not os.path.exists(os.path.join(site, link)):
-            broken += 1
-            print(f"BROKEN {name:13} -> {link}")
-
-print(f"\nChecked {checked} local links in '{site}': {broken} broken link(s) found.")
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Maintenance Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>College Website</h1></header>
+  <main>
+    <h2>Latest Update</h2>
+    <p>The website content has been reviewed and updated.</p>
+    <ul class="checks" id="list">
+      <li class="done">Links and image paths checked</li>
+      <li class="done">HTML and CSS validated</li>
+      <li class="done">Keyboard and mobile view tested</li>
+    </ul>
+    <p><a href="https://www.chitkara.edu.in/">Check University Link</a></p>
+    <p id="status" role="status">Maintenance check completed.</p>
+  </main>
+</body>
+</html>
